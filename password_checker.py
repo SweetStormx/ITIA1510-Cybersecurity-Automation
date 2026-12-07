@@ -371,6 +371,39 @@ def find_planted_lines(filepath):
 
     return planted_lines
 
+
+def measure_validator(filepath):
+    tested = 0
+    blocked = 0
+    got_through = []
+
+    with open(filepath, "r") as f:
+        for line in f:
+            name = line.strip()
+
+            # Blank lines are not account names, so they are not tested.
+            if name == "":
+                continue
+
+            tested += 1
+
+            if is_valid_account_name(name):
+                # Keep the actual names so the report identifies which entries need review.
+                got_through.append(name)
+            else:
+                blocked += 1
+
+    # round() converts the percentage to the nearest whole number.
+    percent_blocked = round(100 * blocked / tested) if tested else 0
+
+    return {
+        "tested": tested,
+        "blocked": blocked,
+        "percent_blocked": percent_blocked,
+        "got_through": got_through
+    }
+
+
 if __name__ == '__main__':
 
     credentials = load_credentials("credentials.txt")
@@ -457,3 +490,11 @@ if __name__ == '__main__':
         json.dump(all_checks, f, indent=2)
 
     print(f"audit_log.jsonl holds {len(read_audit_log(AUDIT_LOG))} entries")
+
+    # The accepted planted name is deliberately misleading but uses only allowed
+    # characters and is under 30 characters, so the format-only validator accepts it.
+    # "GitHub trust this false claim" is accepted because its characters and length are allowed.
+    defense_report = measure_validator("attacks.txt")
+
+    with open("defense_report.json", "w") as f:
+        json.dump(defense_report, f, indent=2)

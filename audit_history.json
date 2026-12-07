@@ -1,6 +1,6 @@
 [
   {
-    "run": 1,
+    "run": 2,
     "passed": 3,
     "failed": 2,
     "critical_accounts": [
@@ -9,7 +9,16 @@
     ]
   },
   {
-    "run": 2,
+    "run": 3,
+    "passed": 3,
+    "failed": 2,
+    "critical_accounts": [
+      "Gmail",
+      "Outlook"
+    ]
+  },
+  {
+    "run": 4,
     "passed": 3,
     "failed": 2,
     "critical_accounts": [
